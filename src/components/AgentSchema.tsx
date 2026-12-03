@@ -11,7 +11,7 @@ export default function AgentSchema() {
     '@id': `${siteUrl}#organization`,
     name: BUSINESS_INFO.name,
     image: toAbsoluteImageUrl(AGENT_PHOTO.srcSchema, siteUrl),
-    description: `${GBP_DESCRIPTION} Women-owned business. LGBTQ+ friendly. Offers online appointments.`,
+    description: `${GBP_DESCRIPTION} Offers online appointments.`,
     url: siteUrl,
     telephone: BUSINESS_INFO.phone.schema,
     email: BUSINESS_INFO.email,
@@ -55,6 +55,9 @@ export default function AgentSchema() {
         name: 'Nevada Real Estate Division',
       },
       identifier: BUSINESS_INFO.license,
+    },
+    parentOrganization: {
+      '@id': 'https://www.drjanduffy.com/#organization',
     },
     memberOf: {
       '@type': 'Organization',

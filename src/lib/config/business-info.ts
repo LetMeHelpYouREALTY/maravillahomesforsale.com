@@ -29,12 +29,12 @@ export const BUSINESS_INFO = {
 
   // Business Address (GBP office location)
   address: {
-    streetAddress: '5135 W Washburn Rd Suite 201',
+    streetAddress: '5135 W Washburn Rd, Suite 201',
     addressLocality: 'North Las Vegas',
     addressRegion: 'NV',
     postalCode: '89031',
     addressCountry: 'US',
-    full: '5135 W Washburn Rd Suite 201, North Las Vegas, NV 89031',
+    full: '5135 W Washburn Rd, Suite 201, North Las Vegas, NV 89031',
   },
 
   // Community Address (Maravilla Community)

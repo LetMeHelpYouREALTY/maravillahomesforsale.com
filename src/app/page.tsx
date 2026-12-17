@@ -4,6 +4,7 @@ import PageLayout from '@/components/layout/page-layout';
 import Hero from '@/components/sections/hero';
 import KcmVideosSection from '@/components/sections/kcm-videos-section';
 import LuxuryEstateGuide from '@/components/sections/luxury-estate-guide';
+import HomepageListingsSlot from '@/components/layout/homepage-listings-slot';
 import RecentSales from '@/components/sections/recent-sales';
 import MarketSnapshot from '@/components/sections/market-snapshot';
 import JustSoldGallery from '@/components/sections/just-sold-gallery';
@@ -95,6 +96,7 @@ export default function Home() {
     <PageLayout>
       <article>
         <Hero />
+        <HomepageListingsSlot placement='home' />
         <LuxuryEstateGuide />
 
         <section
@@ -174,7 +176,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Office RealScout widget is in PageLayout - appears on every page */}
 
         {/* Market Data Preview - Moved up to show market strength early */}
         <section

@@ -1,9 +1,6 @@
 import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import PageLayout from '@/components/layout/page-layout';
-import RealEstateListings from '@/components/sections/real-estate-listings';
-import PropertyCategories from '@/components/sections/property-categories';
-import ListingsSkeleton from '@/components/skeletons/listings-skeleton';
 import PropertyCategoriesSkeleton from '@/components/skeletons/property-categories-skeleton';
 import AgentPhoto from '@/components/ui/agent-photo';
 
@@ -71,7 +68,7 @@ export default function HomesPage() {
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 bg-white border-b'>
         <OnThisPage
           links={[
-            { id: 'listings', label: 'Current Maravilla listings' },
+            { id: 'office-listings-heading', label: 'Current Maravilla listings' },
             { id: 'working-with-agent', label: 'Working with Dr. Jan Duffy' },
             { id: 'why-buy', label: 'Why buy in Maravilla' },
             { id: 'community-info', label: 'Community & amenities' },
@@ -80,12 +77,6 @@ export default function HomesPage() {
           ]}
         />
       </div>
-
-      <Suspense fallback={<ListingsSkeleton />}>
-        <section id='listings' aria-label='Maravilla listings'>
-          <RealEstateListings />
-        </section>
-      </Suspense>
 
       {/* Working with Dr. Jan Duffy Section - Moved up for trust building */}
       <section id='working-with-agent' className='py-16 bg-white' aria-labelledby='working-with-agent-heading'>

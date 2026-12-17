@@ -38,6 +38,21 @@ export function isCloudflareImagesEnabled(): boolean {
   return Boolean(getCloudflareImagesHash());
 }
 
+/**
+ * Serve committed Git files from /public until Cloudflare Images uploads succeed.
+ * Set NEXT_PUBLIC_CF_IMAGES_READY=true on Vercel after `npm run cf:images`.
+ */
+export function isCloudflareDeliveryPreferred(): boolean {
+  return process.env.NEXT_PUBLIC_CF_IMAGES_READY === 'true';
+}
+
+const LUXURY_IMAGE_STEMS = new Set([
+  'hero-home',
+  'listing-twilight',
+  'interior-great-room',
+  'community-park',
+]);
+
 export function cloudflareImageUrl(
   imageId: string,
   variant: CloudflareImageVariantId = 'public'
@@ -57,6 +72,7 @@ export function withGitImageBackup(
   variant: CloudflareImageVariantId,
   gitPath: string
 ): string {
+  if (!isCloudflareDeliveryPreferred()) return gitPath;
   return cloudflareImageUrl(imageId, variant) ?? gitPath;
 }
 
@@ -119,7 +135,11 @@ export function gitBackupFromCloudflareSrc(src: string): string | undefined {
       return `/${match.file.replace(/^public\//, '')}`;
     }
     const stem = imageId.split('/').pop();
-    return stem ? `/images/pages/${stem}.jpg` : undefined;
+    if (!stem) return undefined;
+    if (LUXURY_IMAGE_STEMS.has(stem)) {
+      return `/images/luxury/${stem}.jpg`;
+    }
+    return `/images/pages/${stem}.jpg`;
   } catch {
     return undefined;
   }
@@ -130,6 +150,7 @@ export function resolveSiteImage(
   variant: CloudflareImageVariantId = 'hero'
 ): string {
   if (!gitPath.startsWith('/images/')) return gitPath;
+  if (!isCloudflareDeliveryPreferred()) return gitPath;
   return withGitImageBackup(gitPathToCloudflareId(gitPath), variant, gitPath);
 }
 

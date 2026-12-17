@@ -7,6 +7,8 @@ type SectionHeadingMediaProps = {
   heading: string;
   size?: SectionHeadingMediaSize;
   className?: string;
+  /** When the section already has a visible H2 with this id, skip figcaption to avoid duplicate announcements. */
+  linkedHeadingId?: string;
 };
 
 function sizeClassName(size: SectionHeadingMediaSize): string {
@@ -29,13 +31,19 @@ export default function SectionHeadingMedia({
   heading,
   size = 'section',
   className,
+  linkedHeadingId,
 }: SectionHeadingMediaProps) {
   const image = getSectionImage(heading);
 
   if (!image) return null;
 
   return (
-    <figure className={className ?? sizeClassName(size)}>
+    <figure
+      className={className ?? sizeClassName(size)}
+      {...(linkedHeadingId
+        ? { 'aria-labelledby': linkedHeadingId }
+        : { role: 'group', 'aria-label': heading })}
+    >
       <SiteImage
         src={image.src}
         alt={image.alt}
@@ -47,7 +55,9 @@ export default function SectionHeadingMedia({
             : '(max-width: 768px) 100vw, 960px'
         }
       />
-      <figcaption className='sr-only'>{image.alt}</figcaption>
+      {linkedHeadingId ? null : (
+        <figcaption className='sr-only'>{heading}</figcaption>
+      )}
     </figure>
   );
 }

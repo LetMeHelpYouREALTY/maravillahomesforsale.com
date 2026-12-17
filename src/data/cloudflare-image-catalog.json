@@ -53,6 +53,10 @@
   "images": [
     { "id": "maravilla/dr-jan-duffy", "file": "public/images/dr-jan-duffy-800.png", "role": "agent" },
     { "id": "maravilla/og-home", "file": "public/images/og-home.jpg", "role": "og" },
+    { "id": "maravilla/hero-home", "file": "public/images/luxury/hero-home.jpg", "role": "hero" },
+    { "id": "maravilla/listing-twilight", "file": "public/images/luxury/listing-twilight.jpg", "role": "hero" },
+    { "id": "maravilla/interior-great-room", "file": "public/images/luxury/interior-great-room.jpg", "role": "section" },
+    { "id": "maravilla/community-park", "file": "public/images/luxury/community-park.jpg", "role": "section" },
     { "id": "maravilla/neighborhoods-hero", "file": "public/images/pages/neighborhoods-hero.jpg", "role": "hero" },
     { "id": "maravilla/aliante-hero", "file": "public/images/pages/aliante-hero.jpg", "role": "hero" },
     { "id": "maravilla/homes-hero", "file": "public/images/pages/homes-hero.jpg", "role": "hero" },

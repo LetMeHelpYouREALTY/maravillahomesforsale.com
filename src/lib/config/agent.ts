@@ -5,6 +5,7 @@
  */
 import {
   AGENT_CLOUDFLARE_IMAGE_ID,
+  isCloudflareDeliveryPreferred,
   withGitImageBackup,
 } from '@/lib/config/cloudflare-images';
 
@@ -35,10 +36,9 @@ export const HOMEPAGE_OG_IMAGE = {
 /**
  * Agent portraits: serve committed Git assets until Cloudflare Images upload
  * succeeds for `maravilla/dr-jan-duffy` (hosted variants currently 403/404).
- * Set NEXT_PUBLIC_CF_AGENT_IMAGES_READY=true after `npm run cf:images`.
+ * Set NEXT_PUBLIC_CF_IMAGES_READY=true after `npm run cf:images`.
  */
-const agentImagesReady =
-  process.env.NEXT_PUBLIC_CF_AGENT_IMAGES_READY === 'true';
+const agentImagesReady = isCloudflareDeliveryPreferred();
 
 function agentSrc(
   variant: 'portrait' | 'nav' | 'thumbnail' | 'schema',

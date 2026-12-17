@@ -11,9 +11,10 @@ import JustSoldGallery from '@/components/sections/just-sold-gallery';
 import PropertyCategoriesSkeleton from '@/components/skeletons/property-categories-skeleton';
 import CommunitiesSkeleton from '@/components/skeletons/communities-skeleton';
 import BlogPostsSkeleton from '@/components/skeletons/blog-posts-skeleton';
-import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Home as HomeIcon, MapPin, Play, TrendingUp } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import BuyerSellerPaths from '@/components/sections/buyer-seller-paths';
 import { KCM_VIDEOS_URL } from '@/data/guides';
 import {
   generateMetadata as genMetadata,
@@ -99,82 +100,7 @@ export default function Home() {
         <HomepageListingsSlot placement='home' />
         <LuxuryEstateGuide />
 
-        <section
-          className='py-12 bg-white border-b'
-          aria-labelledby='buyer-seller-paths-heading'
-        >
-          <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-            <h2
-              id='buyer-seller-paths-heading'
-              className='text-2xl md:text-3xl font-semibold text-[#0A2540] text-center mb-8'
-            >
-              Paths for buyers and sellers
-            </h2>
-            <nav aria-label='Main navigation shortcuts'>
-              <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
-                <Link href='/homes' className='block' aria-label='Browse homes for sale in Maravilla'>
-                  <Button
-                    variant='outline'
-                    className='w-full h-auto py-6 flex-col gap-2 hover:bg-[#F7F9FC]'
-                  >
-                    <HomeIcon className='h-8 w-8 text-[#3A8DDE]' aria-hidden='true' />
-                    <span className='text-lg font-semibold'>Browse Homes</span>
-                    <span className='text-sm text-gray-600'>
-                      View all available properties
-                    </span>
-                  </Button>
-                </Link>
-                <Link href='/neighborhood' className='block' aria-label='Explore Maravilla neighborhood'>
-                  <Button
-                    variant='outline'
-                    className='w-full h-auto py-6 flex-col gap-2 hover:bg-[#F7F9FC]'
-                  >
-                    <MapPin className='h-8 w-8 text-[#16B286]' aria-hidden='true' />
-                    <span className='text-lg font-semibold'>
-                      Explore Maravilla
-                    </span>
-                    <span className='text-sm text-gray-600'>
-                      Learn about the neighborhood
-                    </span>
-                  </Button>
-                </Link>
-                <Link href='/market-data' className='block' aria-label='View market insights and trends'>
-                  <Button
-                    variant='outline'
-                    className='w-full h-auto py-6 flex-col gap-2 hover:bg-[#F7F9FC]'
-                  >
-                    <TrendingUp className='h-8 w-8 text-[#0A2540]' aria-hidden='true' />
-                    <span className='text-lg font-semibold'>Market Insights</span>
-                    <span className='text-sm text-gray-600'>
-                      Latest trends and statistics
-                    </span>
-                  </Button>
-                </Link>
-                <Link href='#faqs' className='block' aria-label='Jump to frequently asked questions'>
-                  <Button
-                    variant='outline'
-                    className='w-full h-auto py-6 flex-col gap-2 hover:bg-[#F7F9FC]'
-                  >
-                    <ArrowRight className='h-8 w-8 text-[#3A8DDE]' aria-hidden='true' />
-                    <span className='text-lg font-semibold'>Common Questions</span>
-                    <span className='text-sm text-gray-600'>
-                      FAQs about Maravilla
-                    </span>
-                  </Button>
-                </Link>
-              </div>
-              <p className='text-center text-gray-600 mt-6 text-sm'>
-                <Link href='/about' className='text-[#3A8DDE] hover:underline'>About Dr. Jan Duffy</Link>
-                {' · '}
-                <Link href='/buyers-guide' className='text-[#3A8DDE] hover:underline'>Buyer&apos;s Guide</Link>
-                {' · '}
-                <Link href='/schools' className='text-[#3A8DDE] hover:underline'>Schools</Link>
-                {' · '}
-                <Link href='/resources' className='text-[#3A8DDE] hover:underline'>Resources</Link>
-              </p>
-            </nav>
-          </div>
-        </section>
+        <BuyerSellerPaths />
 
 
         {/* Market Data Preview - Moved up to show market strength early */}
@@ -189,7 +115,10 @@ export default function Home() {
             >
               Maravilla market overview
             </h2>
-            <SectionHeadingMedia heading='Maravilla market overview' />
+            <SectionHeadingMedia
+              heading='Maravilla market overview'
+              linkedHeadingId='market-overview-heading'
+            />
             <h3 className='text-xl text-[#E8DCC8] font-medium mb-4'>
               ZIP 89031 median sold range (public data)
             </h3>

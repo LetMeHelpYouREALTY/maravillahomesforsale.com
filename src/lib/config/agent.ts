@@ -32,34 +32,34 @@ export const HOMEPAGE_OG_IMAGE = {
   height: 630,
 } as const;
 
+/**
+ * Agent portraits: serve committed Git assets until Cloudflare Images upload
+ * succeeds for `maravilla/dr-jan-duffy` (hosted variants currently 403/404).
+ * Set NEXT_PUBLIC_CF_AGENT_IMAGES_READY=true after `npm run cf:images`.
+ */
+const agentImagesReady =
+  process.env.NEXT_PUBLIC_CF_AGENT_IMAGES_READY === 'true';
+
+function agentSrc(
+  variant: 'portrait' | 'nav' | 'thumbnail' | 'schema',
+  gitPath: string
+) {
+  if (!agentImagesReady) return gitPath;
+  return withGitImageBackup(AGENT_CLOUDFLARE_IMAGE_ID, variant, gitPath);
+}
+
 export const AGENT_PHOTO = {
   get src() {
-    return withGitImageBackup(
-      AGENT_CLOUDFLARE_IMAGE_ID,
-      'portrait',
-      AGENT_GIT_BACKUP.src
-    );
+    return agentSrc('portrait', AGENT_GIT_BACKUP.src);
   },
   get srcNav() {
-    return withGitImageBackup(
-      AGENT_CLOUDFLARE_IMAGE_ID,
-      'nav',
-      AGENT_GIT_BACKUP.srcNav
-    );
+    return agentSrc('nav', AGENT_GIT_BACKUP.srcNav);
   },
   get srcThumb() {
-    return withGitImageBackup(
-      AGENT_CLOUDFLARE_IMAGE_ID,
-      'thumbnail',
-      AGENT_GIT_BACKUP.srcThumb
-    );
+    return agentSrc('thumbnail', AGENT_GIT_BACKUP.srcThumb);
   },
   get srcSchema() {
-    return withGitImageBackup(
-      AGENT_CLOUDFLARE_IMAGE_ID,
-      'schema',
-      AGENT_GIT_BACKUP.srcSchema
-    );
+    return agentSrc('schema', AGENT_GIT_BACKUP.srcSchema);
   },
   alt: 'Dr. Jan Duffy, REALTOR®, North Las Vegas',
   width: 800,

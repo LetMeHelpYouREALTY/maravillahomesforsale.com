@@ -23,6 +23,10 @@ const CRITICAL_PAGES = [
   { path: '/homes', checks: ['office-listings-heading', 'Homes for Sale in Maravilla'] },
   { path: '/about', checks: ['office-listings-heading', 'About Dr. Jan Duffy'] },
   { path: '/contact', checks: ['office-listings-heading', '5135 W Washburn'] },
+  // GSC unparsable structured data URLs (Dec 2026 export)
+  { path: '/resources', checks: ['office-listings-heading'] },
+  { path: '/schools', checks: ['office-listings-heading'] },
+  { path: '/buyers-guide', checks: ['office-listings-heading'] },
 ];
 
 async function fetchText(path) {

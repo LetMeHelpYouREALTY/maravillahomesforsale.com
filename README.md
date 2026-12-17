@@ -2,6 +2,10 @@
 
 Maravilla / North Las Vegas Family Homes site for Dr. Jan Duffy.
 
+**Canonical GitHub repo for this site:** this repository (`LetMeHelpYouREALTY/maravillahomesforsale.com`).  
+**Live URL:** [https://www.maravillahomesforsale.com](https://www.maravillahomesforsale.com)  
+The older `maravillahomessite` repo was a separate SaaS starter and should be archived in GitHub (Settings → Archive)—do not use it for deploys.
+
 ## Cloudflare Images (live vault)
 
 Git copies under `public/images/` are the backup. Cloudflare [hosted Images](https://developers.cloudflare.com/images/optimization/hosted-images/serve-uploaded-images/) is the live store. Delivery URLs:

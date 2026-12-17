@@ -143,7 +143,7 @@ export default function SchoolsPage() {
         id='schools-schema'
         type='application/ld+json'
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([,
+          __html: JSON.stringify([
             generateWebPageSchema({
               name: 'Maravilla | Schools',
               description: 'Schools serving North Las Vegas and Maravilla, Clark County School District, and school zone information.',

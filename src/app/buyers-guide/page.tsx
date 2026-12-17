@@ -165,7 +165,7 @@ export default function BuyersGuidePage() {
         id='buyers-guide-schema'
         type='application/ld+json'
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([,
+          __html: JSON.stringify([
             generateWebPageSchema({
               name: 'Maravilla | Buyer\'s Guide',
               description: 'Step-by-step guide to buying a home in North Las Vegas and Maravilla with Dr. Jan Duffy.',

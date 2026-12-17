@@ -152,6 +152,8 @@ export function generateMetadata({
     path === '/' ? HOMEPAGE_OG_IMAGE.src : getPageHeroImage(path).src;
   const ogImage = withCloudflareVariant(image ?? pageHeroSrc, 'og');
   const fullImageUrl = toAbsoluteImageUrl(ogImage, siteConfig.url);
+  const ogImageAlt =
+    path === '/' ? HOMEPAGE_OG_IMAGE.alt : title;
 
   return {
     title,
@@ -176,7 +178,7 @@ export function generateMetadata({
           url: fullImageUrl,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: ogImageAlt,
         },
       ],
     },
@@ -184,7 +186,7 @@ export function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [fullImageUrl],
+      images: [{ url: fullImageUrl, alt: ogImageAlt }],
       creator: siteConfig.twitterHandle,
     },
     robots: {

@@ -27,7 +27,7 @@ export const HOMEPAGE_OG_IMAGE = {
       HOMEPAGE_OG_GIT
     );
   },
-  alt: 'Search North Las Vegas homes in Maravilla with Dr. Jan Duffy, REALTOR®. Call (702) 500-1953.',
+  alt: 'Luxury Maravilla homes for sale in North Las Vegas — Dr. Jan Duffy, REALTOR®. Call (702) 500-1953.',
   width: 1200,
   height: 630,
 } as const;

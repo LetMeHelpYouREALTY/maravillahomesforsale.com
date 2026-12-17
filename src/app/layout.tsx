@@ -12,7 +12,6 @@ import {
 import { BUSINESS_INFO, GBP_DESCRIPTION } from '@/lib/config/business-info';
 import { AGENT_PHOTO, HOMEPAGE_OG_IMAGE } from '@/lib/config/agent';
 import {
-  gitBackupFromCloudflareSrc,
   isCloudflareImagesEnabled,
   toAbsoluteImageUrl,
 } from '@/lib/config/cloudflare-images';
@@ -199,13 +198,8 @@ export default function RootLayout({
         {isCloudflareImagesEnabled() ? (
           <link rel='preconnect' href='https://imagedelivery.net' />
         ) : null}
-        {/* Preload critical hero image for LCP optimization */}
-        <link
-          rel='preload'
-          href={gitBackupFromCloudflareSrc(AGENT_PHOTO.src) ?? AGENT_PHOTO.src}
-          as='image'
-          fetchPriority='high'
-        />
+        {/* Preload nav avatar (above-the-fold on every page) */}
+        <link rel='preload' href={AGENT_PHOTO.srcNav} as='image' />
 
         <style>{`
           realscout-office-listings {

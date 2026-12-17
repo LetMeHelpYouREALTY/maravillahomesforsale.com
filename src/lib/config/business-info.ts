@@ -98,8 +98,10 @@ export const BUSINESS_INFO = {
       'https://www.google.com/maps/dir/?api=1&destination=5135+W+Washburn+Rd+Suite+201+North+Las+Vegas+NV+89031',
   },
 
-  // Google Business Profile
-  googleBusinessProfile: 'https://share.google/jwKcbkiXP5lxFx8Kf',
+  // Google Business Profile (owner share link — verified Dec 2026)
+  googleBusinessProfile: 'https://share.google/tIV5GO4vh6sbnKv4T',
+  /** Knowledge Graph entity id (Maps place) */
+  googleKnowledgeGraphId: '/g/11ybt7h81t',
 
   // Direct link for customers to leave a Google review
   googleReviewUrl: 'https://g.page/r/CZcA4mC9AUJeEBI/review',
@@ -125,11 +127,13 @@ export const BUSINESS_INFO = {
     womenOwned: true,
     lgbtqFriendly: true,
     offersOnlineAppointments: true,
+    wheelchairAccessibleEntrance: true,
+    wheelchairAccessibleParking: true,
   },
 
   // Service area (GBP)
   serviceArea: 'North Las Vegas, NV, USA',
 
-  license: 'S.0197614',
+  license: 'S.0197614.LLC',
   brokerage: 'Berkshire Hathaway HomeServices Nevada Properties',
 } as const;

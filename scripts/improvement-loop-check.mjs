@@ -19,7 +19,17 @@ const SITE = (process.env.SITE_URL || 'https://www.maravillahomesforsale.com').r
 );
 
 const CRITICAL_PAGES = [
-  { path: '/', checks: ['office-listings-heading', 'realscout-office-listings', '7025001953'] },
+  {
+    path: '/',
+    checks: [
+      'office-listings-heading',
+      'realscout-office-listings',
+      '7025001953',
+      'Maravilla Homes | Homes by Dr. Jan Duffy',
+      '5135 W Washburn Rd Suite 201',
+      'Daily 8:00 AM–8:00 PM',
+    ],
+  },
   { path: '/homes', checks: ['office-listings-heading', 'Homes for Sale in Maravilla'] },
   { path: '/about', checks: ['office-listings-heading', 'About Dr. Jan Duffy'] },
   { path: '/contact', checks: ['office-listings-heading', '5135 W Washburn'] },

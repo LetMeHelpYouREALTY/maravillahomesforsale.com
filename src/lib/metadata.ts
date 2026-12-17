@@ -332,6 +332,8 @@ function generateRealEstateAgentSchemaFull() {
       BUSINESS_INFO.social.linkedin,
       BUSINESS_INFO.social.youtube,
       BUSINESS_INFO.googleBusinessProfile,
+      BUSINESS_INFO.googleReviewUrl,
+      BUSINESS_INFO.maps.business,
     ],
     areaServed: {
       '@type': 'Place',
@@ -420,6 +422,8 @@ export function generateOrganizationSchema() {
       BUSINESS_INFO.social.linkedin,
       BUSINESS_INFO.social.youtube,
       BUSINESS_INFO.googleBusinessProfile,
+      BUSINESS_INFO.googleReviewUrl,
+      BUSINESS_INFO.maps.business,
     ],
     ...(BUSINESS_INFO.foundingDate && { foundingDate: BUSINESS_INFO.foundingDate }),
     member: { '@id': REAL_ESTATE_AGENT_ID },

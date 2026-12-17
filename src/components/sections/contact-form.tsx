@@ -126,7 +126,7 @@ export default function ContactForm() {
           id='phone'
           name='phone'
           type='tel'
-          placeholder='(702) 555-0123'
+          placeholder='(702) 500-1953'
           disabled={isPending}
           aria-invalid={fieldErrors?.phone ? 'true' : 'false'}
           aria-describedby={fieldErrors?.phone ? 'phone-error' : undefined}

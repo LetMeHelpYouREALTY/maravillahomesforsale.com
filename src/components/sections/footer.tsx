@@ -20,10 +20,8 @@ export default function Footer() {
                 className='h-16 w-16 rounded-full bg-white object-contain'
               />
               <div>
-                <h3 className='text-xl font-bold text-white'>
-                  Maravilla Homes for Sale
-                </h3>
-                <p className='text-sm text-gray-400 mt-1'>{BUSINESS_INFO.name}</p>
+                <h3 className='text-xl font-bold text-white'>{BUSINESS_INFO.name}</h3>
+                <p className='text-sm text-gray-400 mt-1'>North Las Vegas · Maravilla</p>
               </div>
             </div>
             <p className='text-gray-300 leading-relaxed'>
@@ -32,7 +30,8 @@ export default function Footer() {
             </p>
             <p className='text-gray-400 text-sm mt-3'>{BUSINESS_INFO.hours.display}</p>
             <p className='text-gray-400 text-xs mt-2'>
-              Women-owned · LGBTQ+ friendly · Online appointments available
+              Women-owned · LGBTQ+ friendly · Online appointments ·
+              Wheelchair-accessible entrance and parking
             </p>
           </div>
 

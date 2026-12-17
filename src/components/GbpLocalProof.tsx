@@ -22,12 +22,17 @@ export default function GbpLocalProof() {
           <p className='text-sm font-semibold tracking-wide text-[#3A8DDE] uppercase mb-2'>
             Google Business Profile
           </p>
+          <p
+            className='text-lg font-semibold text-[#0A2540] mb-2'
+            itemProp='name'
+          >
+            {BUSINESS_INFO.name}
+          </p>
           <h2
             id='gbp-local-heading'
             className='text-3xl font-bold text-[#0A2540] mb-3'
-            itemProp='name'
           >
-            Visit, Call, or Review Maravilla Homes
+            Visit, Call, or Review This Office
           </h2>
           <SectionHeadingMedia heading='Visit, Call, or Review Maravilla Homes' size='card' />
           <p className='text-gray-600 max-w-3xl mx-auto'>
@@ -72,6 +77,10 @@ export default function GbpLocalProof() {
             </p>
             <p className='text-sm text-gray-500 mt-2'>
               Service area: {BUSINESS_INFO.serviceArea}
+            </p>
+            <p className='text-sm text-gray-500 mt-1'>
+              Women-owned · LGBTQ+ friendly · Online appointments ·
+              Wheelchair-accessible entrance and parking
             </p>
 
             <div className='mt-6 flex flex-wrap gap-3'>

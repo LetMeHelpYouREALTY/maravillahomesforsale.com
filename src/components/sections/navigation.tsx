@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 import { AGENT_NAME, AGENT_PHOTO } from '@/lib/config/agent';
+import { BUSINESS_INFO } from '@/lib/config/business-info';
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
@@ -36,7 +37,12 @@ export default function Navigation() {
     <nav className='bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='flex justify-between items-center gap-4 min-h-16 py-2'>
-          <Link href='/' className='flex items-center gap-2.5 shrink-0 min-w-0'>
+          <Link
+            href='/'
+            className='flex items-center gap-2.5 shrink-0 min-w-0'
+            aria-label={BUSINESS_INFO.name}
+            title={BUSINESS_INFO.name}
+          >
             <SiteImage
               src={AGENT_PHOTO.srcThumb}
               alt={AGENT_PHOTO.alt}

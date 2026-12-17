@@ -11,10 +11,7 @@ import { Button } from '@/components/ui/button';
 
 export default function MarketSnapshot() {
   return (
-    <section className='py-20 bg-gradient-to-br from-amber-50 via-white to-amber-50' style={{
-      backgroundImage: 'url(/images/backgrounds/retina-wood.png)',
-      backgroundRepeat: 'repeat',
-    }}>
+    <section className='py-20 bg-[#FAFAF8]'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center mb-12'>
           <h2 className='text-4xl font-bold text-[#0A2540] mb-4'>

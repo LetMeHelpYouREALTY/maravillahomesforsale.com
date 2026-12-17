@@ -1,6 +1,8 @@
 # maravillahomesforsale.com
 
-Maravilla / North Las Vegas Family Homes site for Dr. Jan Duffy.
+Luxury Maravilla / North Las Vegas estate homes site for Dr. Jan Duffy.
+
+**Canonical GitHub repo** for [www.maravillahomesforsale.com](https://www.maravillahomesforsale.com). Archive `maravillahomessite` (SaaS starter)—do not deploy from it.
 
 ## Cloudflare Images (live vault)
 

@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import PageLayout from '@/components/layout/page-layout';
 import Hero from '@/components/sections/hero';
 import KcmVideosSection from '@/components/sections/kcm-videos-section';
+import LuxuryEstateGuide from '@/components/sections/luxury-estate-guide';
 import RecentSales from '@/components/sections/recent-sales';
 import MarketSnapshot from '@/components/sections/market-snapshot';
 import JustSoldGallery from '@/components/sections/just-sold-gallery';
@@ -75,9 +76,10 @@ const DynamicBlogPosts = dynamic(
 // Incremental Static Regeneration - revalidate every hour for fresh market data
 export const revalidate = 3600; // 1 hour
 
-const homepageTitle = 'Maravilla Homes for Sale | North Las Vegas | Dr. Jan Duffy';
+const homepageTitle =
+  'Luxury Maravilla Homes for Sale | North Las Vegas | Dr. Jan Duffy';
 const homepageDescription =
-  'Maravilla homes for sale in North Las Vegas. Parks, trails, and 1,519–2,947 sq ft floor plans near I-215. Dr. Jan Duffy, REALTOR®. Call (702) 500-1953.';
+  'Luxury Maravilla estate homes in North Las Vegas ZIP 89031. Private tours, listing strategy, and market analysis from Dr. Jan Duffy, REALTOR®. Call (702) 500-1953.';
 
 export const metadata = genMetadata({
   title: homepageTitle,
@@ -93,10 +95,19 @@ export default function Home() {
     <PageLayout>
       <article>
         <Hero />
+        <LuxuryEstateGuide />
 
-        {/* Quick Links Section - 2025 Best Practice: Semantic HTML with ARIA */}
-        <section className='py-12 bg-white border-b' aria-label='Quick navigation links'>
+        <section
+          className='py-12 bg-white border-b'
+          aria-labelledby='buyer-seller-paths-heading'
+        >
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+            <h2
+              id='buyer-seller-paths-heading'
+              className='text-2xl md:text-3xl font-semibold text-[#0A2540] text-center mb-8'
+            >
+              Paths for buyers and sellers
+            </h2>
             <nav aria-label='Main navigation shortcuts'>
               <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
                 <Link href='/homes' className='block' aria-label='Browse homes for sale in Maravilla'>
@@ -166,13 +177,22 @@ export default function Home() {
         {/* Office RealScout widget is in PageLayout - appears on every page */}
 
         {/* Market Data Preview - Moved up to show market strength early */}
-        <section className='py-16 bg-linear-to-r from-[#0A2540] to-[#3A8DDE]'>
+        <section
+          className='py-16 bg-linear-to-r from-[#0A2540] to-[#1a3a5c]'
+          aria-labelledby='market-overview-heading'
+        >
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center'>
-            <h2 className='text-3xl font-bold text-white mb-4'>
-              Maravilla: Market Overview
+            <h2
+              id='market-overview-heading'
+              className='text-3xl font-bold text-white mb-4'
+            >
+              Maravilla market overview
             </h2>
-            <SectionHeadingMedia heading='Maravilla: Market Overview' />
-            <p className='text-xl text-white mb-8 max-w-3xl mx-auto'>
+            <SectionHeadingMedia heading='Maravilla market overview' />
+            <h3 className='text-xl text-[#E8DCC8] font-medium mb-4'>
+              ZIP 89031 median sold range (public data)
+            </h3>
+            <p className='text-lg text-white/90 mb-8 max-w-3xl mx-auto'>
               Public ZIP 89031 figures as of September 2026 put median sold prices
               in the mid-$400s. Maravilla floor plans differ — call for current comps.
             </p>

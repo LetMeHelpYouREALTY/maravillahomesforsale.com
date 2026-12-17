@@ -200,9 +200,13 @@ const PAGES: Record<string, PageMedia> = {
 };
 
 const SECTION_IMAGES: Record<string, PageImage> = {
+  'Maravilla market overview': {
+    src: '/images/luxury/listing-twilight.jpg',
+    alt: 'Luxury Maravilla estate home at twilight, North Las Vegas',
+  },
   'Maravilla: Market Overview': {
-    src: '/images/pages/section-market.jpg',
-    alt: 'Maravilla: Market Overview — rooftops and market charts for ZIP 89031',
+    src: '/images/luxury/listing-twilight.jpg',
+    alt: 'Luxury Maravilla estate home at twilight, North Las Vegas',
   },
   'Maravilla: Market Snapshot': {
     src: '/images/pages/section-market.jpg',
@@ -213,8 +217,8 @@ const SECTION_IMAGES: Record<string, PageImage> = {
     alt: 'Current North Las Vegas real estate trends — desert suburban rooftops',
   },
   'Maravilla: Property Categories': {
-    src: '/images/pages/homes-hero.jpg',
-    alt: 'Maravilla: Property Categories — Maravilla-style two-story home',
+    src: '/images/luxury/hero-home.jpg',
+    alt: 'Luxury desert-modern Maravilla home exterior',
   },
   'Maravilla: Listings from Dr. Jan Duffy': {
     src: '/images/pages/section-listings.jpg',

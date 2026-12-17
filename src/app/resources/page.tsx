@@ -214,7 +214,7 @@ export default function ResourcesPage() {
         id='resources-schema'
         type='application/ld+json'
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([,
+          __html: JSON.stringify([
             generateWebPageSchema({
               name: 'Maravilla | Resources & Tools',
               description: 'Resources for North Las Vegas and Maravilla buyers and sellers: guides, market data, neighborhood info.',

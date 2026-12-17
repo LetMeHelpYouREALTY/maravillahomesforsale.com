@@ -164,7 +164,7 @@ export default function AboutPage() {
         id='about-schema'
         type='application/ld+json'
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([,
+          __html: JSON.stringify([
             generateWebPageSchema({
               name: 'Maravilla | About Dr. Jan Duffy',
               description: 'Meet Dr. Jan Duffy, REALTOR® with Berkshire Hathaway HomeServices Nevada. Maravilla Homes expert—Maravilla and North Las Vegas.',

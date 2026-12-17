@@ -18,9 +18,9 @@ const baseUrl = (
 ).replace(/\/$/, '');
 
 export const metadata = genMetadata({
-  title: 'Schools in Maravilla & North Las Vegas | Dr. Jan Duffy',
+  title: 'Maravilla School Zones (CCSD) | Not Schools for Sale | Dr. Jan Duffy',
   description:
-    'Schools serving Maravilla, North Las Vegas. Clark County School District zones depend on address. Call (702) 500-1953 for zone info.',
+    'Clark County School District zones for Maravilla and North Las Vegas homebuyers—not listings of school buildings for sale. Call (702) 500-1953 for zone info by address.',
   keywords:
     'Maravilla schools, North Las Vegas schools, Clark County School District, Maravilla school zones, schools near Maravilla',
   path: '/schools',
@@ -143,7 +143,7 @@ export default function SchoolsPage() {
         id='schools-schema'
         type='application/ld+json'
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([,
+          __html: JSON.stringify([
             generateWebPageSchema({
               name: 'Maravilla | Schools',
               description: 'Schools serving North Las Vegas and Maravilla, Clark County School District, and school zone information.',

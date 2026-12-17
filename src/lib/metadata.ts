@@ -1040,7 +1040,12 @@ export function generateVideoGallerySchema(
         name: video.title,
         ...(video.description && { description: video.description }),
         url: video.url,
-        ...(video.thumbnailUrl && { thumbnailUrl: video.thumbnailUrl }),
+        contentUrl: video.url,
+        embedUrl: video.url,
+        thumbnailUrl: toAbsoluteImageUrl(
+          video.thumbnailUrl ?? HOMEPAGE_OG_IMAGE.src,
+          siteUrl
+        ),
         ...(video.uploadDate && { uploadDate: video.uploadDate }),
         isFamilyFriendly: true,
       },

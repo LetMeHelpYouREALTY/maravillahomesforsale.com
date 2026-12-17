@@ -151,6 +151,11 @@
     will-change: opacity, transform;
   }
 
+  .luxury-hero-title {
+    color: #f5f0e6;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  }
+
   /* Enhanced gold text styling for maximum readability */
   .hero-gold-text {
     color: #FFD700;

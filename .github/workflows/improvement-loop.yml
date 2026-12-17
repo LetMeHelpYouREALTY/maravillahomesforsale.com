@@ -1,0 +1,37 @@
+name: Improvement loop
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 17 * * 1'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/improvement-loop-check.mjs'
+      - 'src/**'
+      - '.github/workflows/improvement-loop.yml'
+
+jobs:
+  verify-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Restore prior loop state
+        uses: actions/cache@v4
+        with:
+          path: .loop/last-run.json
+          key: maravilla-improvement-loop-${{ github.repository }}
+
+      - name: Run improvement loop checks
+        env:
+          SITE_URL: https://www.maravillahomesforsale.com
+        run: node scripts/improvement-loop-check.mjs

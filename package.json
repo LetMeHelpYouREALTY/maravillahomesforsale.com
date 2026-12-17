@@ -15,7 +15,8 @@
     "cf:images": "node scripts/sync-cloudflare-images.mjs",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "improvement-loop": "node scripts/improvement-loop-check.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",
